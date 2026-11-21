@@ -1,0 +1,61 @@
+.ui-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid #dbdbdb;
+  border-radius: 4px;
+  background: #fafafa;
+  color: #262626;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.ui-input::placeholder {
+  color: #8e8e8e;
+}
+
+.ui-input:focus {
+  border-color: #a8a8a8;
+  background: #ffffff;
+}
+
+.ui-button {
+  min-height: 44px;
+  border: none;
+  border-radius: 5px;
+  padding: 0 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.ui-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ui-button.primary {
+  background: linear-gradient(
+    45deg,
+    #feda75,
+    #fa7e1e,
+    #d62976,
+    #962fbf,
+    #4f5bd5
+  );
+  color: white;
+}
+
+.ui-button.primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.ui-button.secondary {
+  background: #efefef;
+  color: #262626;
+}
+
+.ui-button.secondary:hover {
+  background: #dbdbdb;
+}
