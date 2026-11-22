@@ -116,8 +116,7 @@ export default function HomePage() {
             <p className="feed-message">Loading posts...</p>
           ) : posts.length === 0 ? (
             <div className="empty-feed">
-              <h2>Welcome to Instagram!</h2>
-              <p>There are no posts yet. Share your first photo!</p>
+              <h2>Post oruulare</h2>
               <Link href="/create-post" className="share-button">
                 Create a post
               </Link>
@@ -151,6 +150,28 @@ export default function HomePage() {
                     className="feed-post-image"
                     alt={post.caption || "Instagram post"}
                   />
+
+                  <div className="feed-post-actions">
+                    <Link
+                      href={`/comments/${post.id}`}
+                      className="comment-icon-link"
+                      aria-label="View comments"
+                      title="Comments"
+                    >
+                      <svg
+                        width="25"
+                        height="25"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z" />
+                      </svg>
+                    </Link>
+                  </div>
 
                   <div className="post-details">
                     <p className="post-caption">

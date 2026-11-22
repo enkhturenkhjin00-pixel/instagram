@@ -182,6 +182,8 @@ export default function ProfilePage() {
     setMessage("");
 
     try {
+      const updatedBio = bio.trim();
+
       const { data, error: updateError } = await supabase
         .from("profiles")
         .upsert({
@@ -192,7 +194,7 @@ export default function ProfilePage() {
             user.user_metadata?.username ||
             user.email?.split("@")[0] ||
             "user",
-          bio: bio.trim(),
+          bio: updatedBio,
         })
         .select()
         .single();
@@ -200,6 +202,7 @@ export default function ProfilePage() {
       if (updateError) throw updateError;
 
       setProfile(data);
+      setBio(data.bio || "");
       setEditingBio(false);
       setMessage("Bio saved!");
     } catch (err) {
@@ -369,12 +372,19 @@ export default function ProfilePage() {
             <p className="profile-email">{user.email}</p>
 
             {!editingBio ? (
-              <button
-                className="small-action"
-                onClick={() => setEditingBio(true)}
-              >
-                Edit bio
-              </button>
+              <div className="bio-display">
+                <p className="profile-bio">
+                  {profile.bio?.trim() || "No bio yet."}
+                </p>
+
+                <button
+                  type="button"
+                  className="small-action"
+                  onClick={() => setEditingBio(true)}
+                >
+                  Edit bio
+                </button>
+              </div>
             ) : (
               <form onSubmit={saveBio} className="bio-form">
                 <textarea
