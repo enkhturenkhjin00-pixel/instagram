@@ -551,3 +551,86 @@ body {
   background-image: none !important;
   color: var(--text-color, #222222) !important;
 }
+
+.feed-post-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px 15px 4px;
+}
+
+.like-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-color, #222222);
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.like-button:hover {
+  transform: scale(1.1);
+}
+
+.like-button.liked {
+  color: #ed4956;
+}
+
+.like-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.post-counts {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 5px 15px 8px;
+  color: var(--text-color, #222222);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.post-counts a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.post-counts a:hover {
+  color: #d62976;
+}
+
+.feed-error {
+  padding: 10px 15px;
+  color: #d62976;
+  font-size: 13px;
+}
+[data-theme="dark"] .create-post-card,
+[data-theme="dark"] .create-post-form,
+[data-theme="dark"] .create-post-container {
+  background: #1c1c1c !important;
+  color: #ffffff !important;
+  border-color: #383838 !important;
+}
+
+[data-theme="dark"] .image-upload-area,
+[data-theme="dark"] .upload-area {
+  background: #252525 !important;
+  border-color: #777777 !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .create-post-form textarea,
+[data-theme="dark"] .create-post-container textarea {
+  background: #252525 !important;
+  color: #ffffff !important;
+  border-color: #444444 !important;
+}
+
+[data-theme="dark"] .create-post-form textarea::placeholder,
+[data-theme="dark"] .create-post-container textarea::placeholder {
+  color: #aaaaaa !important;
+}

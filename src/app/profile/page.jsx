@@ -321,9 +321,19 @@ export default function ProfilePage() {
       <header className="profile-topbar">
         <h2>My Profile</h2>
 
-        <button className="logout-button" onClick={logOut}>
-          Log out
-        </button>
+        <div className="profile-topbar-actions">
+          <button
+            type="button"
+            className="home-button"
+            onClick={() => router.push("/")}
+          >
+            ← Home
+          </button>
+
+          <button className="logout-button" onClick={logOut}>
+            Log out
+          </button>
+        </div>
       </header>
 
       <div className="profile-container">

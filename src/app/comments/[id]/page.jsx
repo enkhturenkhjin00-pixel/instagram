@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -92,7 +91,7 @@ export default function CommentsPage() {
 
       setProfiles(profileMap);
     } catch (err) {
-      setError(err.message || "Could not load comments.");
+      setError(err.message || "comment haruulj chadsangue");
     } finally {
       setLoading(false);
     }
@@ -125,7 +124,7 @@ export default function CommentsPage() {
       setComments((previous) => [...previous, data]);
       setNewComment("");
     } catch (err) {
-      setError(err.message || "Could not post comment.");
+      setError(err.message || "comment bicij chadsangue");
     } finally {
       setSending(false);
     }
@@ -133,7 +132,7 @@ export default function CommentsPage() {
 
   async function deleteComment(commentId) {
     const confirmed = window.confirm(
-      "Are you sure you want to delete this comment?"
+      "delete?"
     );
 
     if (!confirmed) return;

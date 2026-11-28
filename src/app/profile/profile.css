@@ -386,3 +386,37 @@ input[type="file"]::file-selector-button {
     border: none;
   }
 }
+
+.profile-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.home-button {
+  padding: 9px 16px;
+  border: 1px solid var(--border-color, #dddddd);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-color, #222222);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.home-button:hover {
+  background: rgba(214, 41, 118, 0.1);
+  color: #d62976;
+}
+
+@media (max-width: 500px) {
+  .profile-topbar-actions {
+    gap: 6px;
+  }
+
+  .home-button {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+}
