@@ -11,6 +11,8 @@ export default function ProfilePage() {
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
   const [posts, setPosts] = useState([]);
+  const [followers, setFollowers] = useState([]);
+  const [following, setFollowing] = useState([]);
   const [bio, setBio] = useState("");
   const [editingBio, setEditingBio] = useState(false);
   const [avatarFile, setAvatarFile] = useState(null);
@@ -87,6 +89,30 @@ export default function ProfilePage() {
       if (postsError) throw postsError;
 
       setPosts(postData || []);
+
+      const { data: followData, error: followError } =
+        await supabase
+          .from("follow")
+          .select("followingUserID, followedUserID")
+          .or(
+            `followingUserID.eq.${currentUser.id},followedUserID.eq.${currentUser.id}`
+          );
+
+      if (followError) throw followError;
+
+      const allFollows = followData || [];
+
+      setFollowers(
+        allFollows.filter(
+          (follow) => follow.followedUserID === currentUser.id
+        )
+      );
+
+      setFollowing(
+        allFollows.filter(
+          (follow) => follow.followingUserID === currentUser.id
+        )
+      );
     } catch (err) {
       setError(err.message || "Could not load profile.");
     } finally {
@@ -330,6 +356,22 @@ export default function ProfilePage() {
             ← Home
           </button>
 
+          <button
+            type="button"
+            className="home-button"
+            onClick={() => router.push("/search")}
+          >
+            Search
+          </button>
+
+          <button
+            type="button"
+            className="home-button"
+            onClick={() => router.push("/create-post")}
+          >
+            Create Post
+          </button>
+
           <button className="logout-button" onClick={logOut}>
             Log out
           </button>
@@ -376,6 +418,14 @@ export default function ProfilePage() {
             <div className="profile-stats">
               <span>
                 <strong>{posts.length}</strong> posts
+              </span>
+
+              <span>
+                <strong>{followers.length}</strong> followers
+              </span>
+
+              <span>
+                <strong>{following.length}</strong> following
               </span>
             </div>
 

@@ -91,7 +91,7 @@ export default function HomePage() {
 
       if (likesResult.error) {
         console.error("Likes error:", likesResult.error);
-        setErrorMessage("Could not load likes. Check your likes table and policies.");
+        setErrorMessage("Like haruulj chadsangue");
       } else {
         const counts = {};
         const currentUserLikes = [];
@@ -173,7 +173,7 @@ export default function HomePage() {
 
       if (error) {
         console.error("Like error:", error);
-        setErrorMessage("Could not like this post. Please try again.");
+        setErrorMessage("Like darj chadsangue");
       } else {
         setLikedPostIds((previous) => [...previous, postId]);
 
@@ -210,6 +210,10 @@ export default function HomePage() {
         <aside className="instagram-sidebar">
           <Link href="/" className="nav-item">
             <span>Home</span>
+          </Link>
+
+          <Link href="/search" className="nav-item">
+            <span>Search</span>
           </Link>
 
           <Link href="/profile" className="nav-item">
@@ -296,6 +300,7 @@ export default function HomePage() {
                           <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z" />
                         </svg>
                       </button>
+
                       <Link
                         href={`/comments/${post.id}`}
                         className="comment-icon-link"

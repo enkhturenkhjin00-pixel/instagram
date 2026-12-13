@@ -110,3 +110,47 @@
     min-height: calc(100vh - 24px);
   }
 }
+
+.search-user {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.search-user-profile {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.search-follow-button {
+  min-width: 100px;
+  padding: 9px 17px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.search-follow-button:hover {
+  opacity: 0.85;
+}
+
+.search-follow-button:disabled {
+  cursor: default;
+}
+
+.search-follow-button.following {
+  background: #efefef;
+  color: #262626;
+  border: 1px solid #dbdbdb;
+}

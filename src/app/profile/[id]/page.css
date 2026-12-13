@@ -231,3 +231,62 @@
     border-radius: 3px;
   }
 }
+
+.public-profile-follow {
+  min-width: 120px;
+  margin-top: 15px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.public-profile-follow:hover {
+  opacity: 0.85;
+}
+
+.public-profile-follow:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+
+.public-profile-follow.following {
+  background: #efefef;
+  color: #262626;
+  border: 1px solid #dbdbdb;
+}
+
+.public-profile-follow {
+  min-width: 120px;
+  margin-top: 15px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.public-profile-follow:hover {
+  opacity: 0.85;
+}
+
+.public-profile-follow:disabled {
+  cursor: wait;
+}
+
+
+.public-profile-follow.following {
+  background: #efefef;
+  color: #262626;
+  border: 1px solid #dbdbdb;
+}
