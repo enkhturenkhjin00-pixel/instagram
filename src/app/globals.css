@@ -634,3 +634,47 @@ body {
 [data-theme="dark"] .create-post-container textarea::placeholder {
   color: #aaaaaa !important;
 }
+@media (max-width: 700px) {
+  .instagram-layout {
+    display: block;
+    min-height: 100vh;
+    padding-bottom: 65px;
+  }
+
+  .instagram-sidebar {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 60px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    gap: 0;
+    padding: 5px 3px;
+    background: var(--card, #fff);
+    border-top: 1px solid var(--border, #dbdbdb);
+    z-index: 1000;
+  }
+
+  .instagram-sidebar .nav-item {
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+    text-align: center;
+    padding: 10px 2px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .instagram-feed {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 10px;
+    box-sizing: border-box;
+  }
+}
