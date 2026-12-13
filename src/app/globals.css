@@ -678,3 +678,80 @@ body {
     box-sizing: border-box;
   }
 }
+.instagram-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.instagram-header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex: 1;
+  min-width: 0;
+}
+
+.instagram-header-nav .nav-item {
+  flex-shrink: 0;
+  white-space: nowrap;
+  text-decoration: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.instagram-logo,
+.theme-toggle {
+  flex-shrink: 0;
+}
+
+.instagram-layout {
+  display: block;
+}
+
+@media (max-width: 700px) {
+  .instagram-header {
+    gap: 8px;
+    padding: 12px 8px;
+  }
+
+  .instagram-logo {
+    font-size: 17px;
+  }
+
+  .instagram-header-nav {
+    justify-content: flex-start;
+    gap: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .instagram-header-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .instagram-header-nav .nav-item {
+    font-size: 11px;
+  }
+
+  .theme-toggle {
+    font-size: 11px;
+    white-space: nowrap;
+    padding: 6px;
+  }
+
+  .instagram-feed {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}

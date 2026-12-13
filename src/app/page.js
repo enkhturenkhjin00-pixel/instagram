@@ -201,34 +201,37 @@ export default function HomePage() {
           Instagram
         </Link>
 
+        <nav className="instagram-header-nav">
+          <Link href="/" className="nav-item">
+            Home
+          </Link>
+
+          <Link href="/search" className="nav-item">
+            Search
+          </Link>
+
+          <Link href="/profile" className="nav-item">
+            Profile
+          </Link>
+
+          <Link href="/create-post" className="nav-item">
+            Create post
+          </Link>
+
+          <button
+            className="nav-item logout-button"
+            onClick={logOut}
+          >
+            Log out
+          </button>
+        </nav>
+
         <button className="theme-toggle" onClick={toggleTheme}>
           {theme === "light" ? "🌙 Dark mode" : "☀️ Light mode"}
         </button>
       </header>
 
       <div className="instagram-layout">
-        <aside className="instagram-sidebar">
-          <Link href="/" className="nav-item">
-            <span>Home</span>
-          </Link>
-
-          <Link href="/search" className="nav-item">
-            <span>Search</span>
-          </Link>
-
-          <Link href="/profile" className="nav-item">
-            <span>Profile</span>
-          </Link>
-
-          <Link href="/create-post" className="nav-item">
-            <span>Create post</span>
-          </Link>
-
-          <button className="nav-item logout-button" onClick={logOut}>
-            <span>Log out</span>
-          </button>
-        </aside>
-
         <section className="instagram-feed">
           {loading ? (
             <p className="feed-message">Loading posts...</p>
